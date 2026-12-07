@@ -25,14 +25,16 @@ def inline_imgs(text):
 def main():
     OUT.mkdir(exist_ok=True)
     css = inline_imgs((ROOT / "css/site.css").read_text(encoding="utf-8"))
-    for page in sorted(ROOT.glob("*.html")):
-        s = page.read_text(encoding="utf-8")
+    (OUT / "en").mkdir(exist_ok=True)
+    for page in sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("en/*.html")):
+        s = page.read_text(encoding="utf-8").replace('"../css/', '"css/').replace('"../js/', '"js/').replace('"../img/', '"img/')
         s = s.replace('<link rel="stylesheet" href="css/site.css">', "<style>\n" + css + "</style>")
         s = re.sub(r'<script src="(js/[^"]+)"></script>',
                    lambda m: "<script>\n" + (ROOT / m.group(1)).read_text(encoding="utf-8") + "</script>", s)
         s = inline_imgs(s)
-        (OUT / page.name).write_text(s, encoding="utf-8")
-        print(f"preview/{page.name}: {len(s) // 1024} KB")
+        out = OUT / page.relative_to(ROOT)
+        out.write_text(s, encoding="utf-8")
+        print(f"preview/{out.relative_to(OUT)}: {len(s) // 1024} KB")
 
 if __name__ == "__main__":
     main()

@@ -296,7 +296,7 @@ table.cmp{width:100%;border-collapse:collapse;background:var(--card);border-radi
 .ticks li{display:flex;gap:10px;align-items:flex-start}
 .ticks li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;margin-top:2px;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316291b' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
 .ticks.big{font-size:17px;gap:14px;margin:22px 0 0}
-@media (max-width:960px){.article-grid{grid-template-columns:1fr}.side{position:static}}
+@media (max-width:960px){.article-grid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
 
 .minis{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .mini{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s;position:relative}
@@ -389,3 +389,6 @@ table.cmp{width:100%;border-collapse:collapse;background:var(--card);border-radi
 .ci img[src=""]{visibility:hidden}
 .phero h1{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 @media (max-width:520px){.phero h1{font-size:clamp(30px,8.6vw,40px)}}
+.lang-sw{font:700 13px/1 var(--body);letter-spacing:.06em;text-decoration:none;padding:9px 10px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);flex:none}
+.lang-sw:hover{border-color:var(--ink)}
+.lang a{color:inherit}.lang b{color:#eef2e6}

@@ -48,6 +48,7 @@ def header(active="", contacts="#contacts"):
     <a class="top-phone" href="tel:+380997596245">+380 99 759 62 45</a>
     <a class="cart-btn" href="cart.html" aria-label="Кошик">{CART_ICO}<span class="cart-count" hidden>0</span></a>
     <a class="btn btn-sm" href="{contacts}">Розрахувати вартість</a>
+    <a class="lang-sw" href="en/__PAGE__" lang="en" title="English">EN</a>
     <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   </div>
 </header>'''
@@ -109,7 +110,7 @@ def footer():
         </ul>
       </div>
     </div>
-    <div class="copy"><span>© Spray Craft, 2026. Усі права захищено.</span><span><a href="/ru" style="color:inherit">RU</a> · UA</span></div>
+    <div class="copy"><span>© Spray Craft, 2026. Усі права захищено.</span><span class="lang"><b>UA</b> · <a href="en/__PAGE__">EN</a></span></div>
   </div>
 </footer>
 
@@ -487,7 +488,7 @@ PAGES["cart.html"] = (head("Кошик — Spray Craft", "Оформлення �
 
 def main():
     for name, html in PAGES.items():
-        (ROOT / name).write_text(html, encoding="utf-8")
+        (ROOT / name).write_text(html.replace("__PAGE__", name), encoding="utf-8")
         print("wrote", name)
     # index.html: оновлюємо спільні частини
     p = ROOT / "index.html"
@@ -495,7 +496,7 @@ def main():
     s = re.sub(r'(?s)<header class="top".*?</header>', lambda m: header(), s, count=1)
     s = re.sub(r'(?s)<section id="contacts">.*?</section>', lambda m: lead(), s, count=1)
     s = re.sub(r'(?s)<footer>.*?</footer>\s*<div class="callbar">.*?</div>', lambda m: footer(), s, count=1)
-    p.write_text(s, encoding="utf-8")
+    p.write_text(s.replace("__PAGE__", "index.html"), encoding="utf-8")
     print("updated index.html")
 
 

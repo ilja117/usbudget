@@ -2,7 +2,7 @@
 const AW = { endpoint: "https://fra.cloud.appwrite.io/v1", project: "680e20d30008c65bc1d1", db: "680e235f00009982dde6", products: "680e26a100097b97eebd" };
 const grid = document.getElementById("products"), filters = document.getElementById("filters"), q = document.getElementById("q");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const money = n => Number(n || 0).toLocaleString("uk-UA").replace(/,/g, " ") + " грн";
+const money = SC.money;
 let all = [], tag = "";
 
 function model(name) { const w = String(name).split(" "); return (w[0] + " " + (w[1] || "")).trim(); }
@@ -16,12 +16,12 @@ function render() {
     <article class="pcard rv">
       <div class="pimg"><img src="${esc(p.url)}" alt="${esc(p.img_alt || p.product_name)}" loading="lazy"></div>
       <div class="pbody">
-        <span class="sku">Арт. ${esc(p.artical)}</span>
+        <span class="sku">${SC.t("Арт.", "SKU")} ${esc(p.artical)}</span>
         <h3>${esc(p.product_name)}</h3>
         <div class="pfoot"><b>${money(p.price)}</b>
-          <button class="add${inCart.has(p.$id) ? " in" : ""}" data-id="${esc(p.$id)}" aria-label="Додати в кошик">${inCart.has(p.$id) ? "У кошику" : "Купити"}</button></div>
+          <button class="add${inCart.has(p.$id) ? " in" : ""}" data-id="${esc(p.$id)}" aria-label="${SC.t("Додати в кошик", "Add to cart")}">${inCart.has(p.$id) ? SC.t("У кошику", "In cart") : SC.t("Купити", "Buy")}</button></div>
       </div>
-    </article>`).join("") : `<p class="muted">За вашим запитом нічого не знайдено.</p>`;
+    </article>`).join("") : `<p class="muted">${SC.t("За вашим запитом нічого не знайдено.", "Nothing matches your search.")}</p>`;
   SC.reveal(grid);
 }
 
@@ -31,7 +31,7 @@ grid.addEventListener("click", e => {
   const ex = cart.find(x => x.$id === p.$id);
   if (ex) ex.product_count_to_buy = (ex.product_count_to_buy || 1) + 1;
   else cart.push({ $id: p.$id, product_name: p.product_name, artical: p.artical, price: p.price, url: p.url, product_count_to_buy: 1 });
-  SC.setCart(cart); b.classList.add("in"); b.textContent = "У кошику"; SC.toast("Додано до кошика");
+  SC.setCart(cart); b.classList.add("in"); b.textContent = SC.t("У кошику", "In cart"); SC.toast(SC.t("Додано до кошика", "Added to cart"));
 });
 filters.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;

@@ -2,6 +2,9 @@
 // Куди надсилати заявки й замовлення (POST JSON). Вкажіть свій серверний endpoint.
 // НЕ кладіть токени Telegram-ботів у браузерний код: їх видно всім.
 window.SC = { FORM_ENDPOINT: "", EMAIL: "spraycraft6@gmail.com" };
+SC.en = document.documentElement.lang === "en";
+SC.t = (ua, en) => SC.en ? en : ua;
+SC.money = n => SC.en ? "UAH " + Number(n || 0).toLocaleString("en-US") : Number(n || 0).toLocaleString("uk-UA").replace(/,/g, " ") + " грн";
 
 SC.send = async function (subject, data) {
   if (SC.FORM_ENDPOINT) {
@@ -61,6 +64,6 @@ document.querySelectorAll("[data-service]").forEach(a => a.addEventListener("cli
 document.querySelectorAll("form.lf").forEach(f => f.addEventListener("submit", async e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(f));
-  await SC.send("Заявка з сайту" + (d.service ? ": " + d.service : ""), { "Ім’я": d.name, "Телефон": d.phone, "Послуга": d.service || "—", "Сторінка": document.title });
+  await SC.send((SC.en ? "[EN] " : "") + "Заявка з сайту" + (d.service ? ": " + d.service : ""), { "Ім’я": d.name, "Телефон": d.phone, "Послуга": d.service || "—", "Сторінка": document.title });
   f.closest(".lead").classList.add("sent");
 }));

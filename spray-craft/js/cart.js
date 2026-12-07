@@ -4,7 +4,7 @@
 const NP_API_KEY = "";
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const money = n => Number(n || 0).toLocaleString("uk-UA").replace(/,/g, " ") + " грн";
+const money = SC.money;
 const list = document.getElementById("cart-list"), empty = document.getElementById("cart-empty"), form = document.getElementById("order");
 
 function render() {
@@ -14,10 +14,10 @@ function render() {
   list.innerHTML = cart.map((p, i) => `
     <div class="ci">
       <img src="${esc(p.url)}" alt="">
-      <div class="ci-info"><b>${esc(p.product_name)}</b><span>Арт. ${esc(p.artical)} · ${money(p.price)}</span></div>
-      <div class="qty" aria-label="Кількість"><button data-i="${i}" data-d="-1" aria-label="Менше">−</button><span>${p.product_count_to_buy || 1}</span><button data-i="${i}" data-d="1" aria-label="Більше">+</button></div>
+      <div class="ci-info"><b>${esc(p.product_name)}</b><span>${SC.t("Арт.", "SKU")} ${esc(p.artical)} · ${money(p.price)}</span></div>
+      <div class="qty" aria-label="${SC.t("Кількість", "Quantity")}"><button data-i="${i}" data-d="-1" aria-label="${SC.t("Менше", "Less")}">−</button><span>${p.product_count_to_buy || 1}</span><button data-i="${i}" data-d="1" aria-label="${SC.t("Більше", "More")}">+</button></div>
       <b class="ci-sum">${money(p.price * (p.product_count_to_buy || 1))}</b>
-      <button class="ci-x" data-x="${i}" aria-label="Видалити">×</button>
+      <button class="ci-x" data-x="${i}" aria-label="${SC.t("Видалити", "Remove")}">×</button>
     </div>`).join("");
   document.getElementById("total").textContent = money(cart.reduce((s, p) => s + p.price * (p.product_count_to_buy || 1), 0));
 }
@@ -46,7 +46,7 @@ if (NP_API_KEY) {
   });
   city.addEventListener("change", async () => {
     const c = cities.find(x => x.Present === city.value); if (!c) return;
-    const ws = await np("getWarehouses", { CityRef: c.DeliveryCity, Page: "1", Limit: "500", Language: "UA" });
+    const ws = await np("getWarehouses", { CityRef: c.DeliveryCity, Page: "1", Limit: "500", Language: SC.en ? "EN" : "UA" });
     document.getElementById("branch-list").innerHTML = ws.map(w => `<option value="${esc(w.Description)}">`).join("");
     branch.focus();
   });
@@ -56,7 +56,7 @@ form.addEventListener("submit", async e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(form)), cart = SC.getCart();
   const items = cart.map(p => `${p.product_name} (арт. ${p.artical}) × ${p.product_count_to_buy || 1} = ${p.price * (p.product_count_to_buy || 1)} грн`).join("\n");
-  await SC.send("Замовлення з магазину", {
+  await SC.send((SC.en ? "[EN] " : "") + "Замовлення з магазину", {
     "ПІБ": d.name, "Телефон": d.phone, "Email": d.email || "—", "Місто": d.city, "Відділення": d.branch,
     "Оплата": d.payment, "Коментар": d.comment || "—", "Товари": "\n" + items, "Разом": document.getElementById("total").textContent
   });
