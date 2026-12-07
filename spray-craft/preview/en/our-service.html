@@ -60,7 +60,7 @@ p{margin:0}
 .burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:24px}
 .menu-open .burger span:nth-child(1){top:20px;transform:rotate(45deg)}
 .menu-open .burger span:nth-child(2){top:20px;transform:rotate(-45deg)}
-@media (max-width:1060px){
+@media (max-width:1180px){
   .nav,.top-phone,.top .btn{display:none}
   .burger{display:block}
   .menu-open .nav{display:flex;position:fixed;inset:76px 0 auto 0;flex-direction:column;gap:0;background:var(--paper);padding:8px 20px 24px;border-bottom:1px solid var(--line)}
@@ -247,7 +247,7 @@ footer{background:var(--forest);color:#c9d3c4;margin-top:clamp(72px,10vw,128px);
 .cart-btn:hover{border-color:var(--ink)}
 .cart-btn svg{width:20px;height:20px}
 .cart-count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--lime);color:var(--forest);font:700 12px/20px var(--body);text-align:center}
-@media (max-width:1060px){.cart-btn{margin-left:auto}.cart-btn + .btn + .burger,.top .burger{margin-left:0}}
+@media (max-width:1180px){.cart-btn{margin-left:auto}.cart-btn + .btn + .burger,.top .burger{margin-left:0}}
 .muted{color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--forest);color:#fff;padding:14px 22px;border-radius:999px;font-weight:600;z-index:90;transition:.35s var(--ease);pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -443,6 +443,46 @@ table.cmp{width:100%;border-collapse:collapse;background:var(--card);border-radi
 .pcard{position:relative}
 .pcard .tpl{top:10px;right:10px}
 .pimg svg{width:100%;height:100%}
+
+/* ===== порівняння ===== */
+.phero h1 em{font-style:normal;color:var(--leaf)}
+.who{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
+.who-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px}
+.who-card p{color:var(--muted);font-size:15.5px}
+.who-card a{margin-top:auto;font-weight:700;text-decoration:none;color:var(--leaf)}
+.who-card.me{background:var(--forest);border-color:var(--forest);color:#fff}
+.who-card.me p{color:#c9d3c4}.who-card.me .ticks{color:#eef2e6}
+.who-card .tag{align-self:flex-start;font:700 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--lime);color:var(--forest);padding:6px 10px;border-radius:999px}
+@media (max-width:900px){.who{grid-template-columns:1fr}}
+.cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.cmp-big{width:100%;min-width:720px;border-collapse:collapse;font-size:15.5px}
+.cmp-big th,.cmp-big td{padding:15px 20px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp-big thead th{font:600 17px/1.2 var(--display);position:sticky;top:0;background:var(--card)}
+.cmp-big thead th.me{background:var(--forest);color:var(--lime)}
+.cmp-big tbody th{font-weight:600;color:var(--ink);width:34%}
+.cmp-big td{color:#3c4a3c;width:22%}
+.cmp-big td.me{background:color-mix(in srgb,var(--lime) 14%,transparent);font-weight:600;color:var(--ink)}
+.cmp-big tr.grp th{background:var(--paper-2);font:700 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--leaf);padding:12px 20px}
+.cmp-big tr:last-child th,.cmp-big tr:last-child td{border-bottom:0}
+.ck{display:inline-grid;place-items:center;font-weight:700}
+.ck.y{width:26px;height:26px;border-radius:50%;background:var(--lime);color:var(--forest);font-size:14px}
+.ck.n{width:26px;height:26px;color:#b3b9ae;font-size:18px}
+.ck.q{font-size:13.5px;color:var(--muted);font-weight:500;font-style:italic}
+.tplv{display:inline-block;border:1.5px dashed var(--line);border-radius:8px;padding:2px 8px;color:var(--muted);font-weight:600;background:var(--card)}
+.cmp-legend{margin-top:14px;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-i{border-top:2px solid var(--ink);padding:24px 4px 0}
+.why-i b{font:600 14px/1 var(--display);color:var(--leaf)}
+.why-i h3{margin:22px 0 10px;font-size:20px}
+.why-i p{color:var(--muted);font-size:15.5px}
+@media (max-width:900px){.why{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.why{grid-template-columns:1fr}}
+.sources{background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:24px 28px}
+.sources h3{font-size:17px;margin-bottom:10px}
+.sources p{color:var(--muted);font-size:14.5px}
+@media (max-width:1280px){.top-phone{display:none}.top .wrap{gap:20px}.nav{gap:20px}}
+.btn{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -452,7 +492,7 @@ table.cmp{width:100%;border-collapse:collapse;background:var(--card);border-radi
     <nav class="nav" id="nav">
       <a href="index.html#service">Services</a>
       <a href="index.html#advantages">Advantages</a>
-      <a href="index.html#case">Cases</a>
+      <a href="compare.html">Comparison</a>
       <a href="our-service.html" aria-current="page">Repair</a>
       <a href="catalog.html">Shop</a>
       <a href="#contacts">Contacts</a>
@@ -561,6 +601,7 @@ table.cmp{width:100%;border-collapse:collapse;background:var(--card);border-radi
           <li><a href="rare-fertilizers.html">Variable-rate application</a></li>
           <li><a href="our-service.html">Drone repair</a></li>
           <li><a href="catalog.html">Shop</a></li>
+          <li><a href="compare.html">Comparison with competitors</a></li>
         </ul>
       </div>
       <div>

@@ -14,7 +14,7 @@ CART_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 MAP = "https://www.google.com/maps/search/?api=1&query=%D0%A7%D0%B5%D0%BC%D0%B5%D1%80+%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B3%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB"
 
 NAV = [("index.html#service", "Послуги", "svc"), ("index.html#advantages", "Переваги", ""),
-       ("index.html#case", "Кейси", ""), ("our-service.html", "Сервіс", "service"),
+       ("compare.html", "Порівняння", "compare"), ("our-service.html", "Сервіс", "service"),
        ("catalog.html", "Магазин", "shop"), ("#contacts", "Контакти", "")]
 
 
@@ -104,6 +104,7 @@ def footer():
           <li><a href="rare-fertilizers.html">Диференційне внесення</a></li>
           <li><a href="our-service.html">Сервіс агродронів</a></li>
           <li><a href="catalog.html">Магазин</a></li>
+          <li><a href="compare.html">Порівняння з конкурентами</a></li>
         </ul>
       </div>
       <div>
@@ -441,6 +442,110 @@ PAGES["catalog.html"] = (head("Магазин — Spray Craft", "Магазин 
     + tail('\n<script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>\n<script src="js/demo-products.js"></script>\n<script src="js/catalog.js"></script>'))
 
 # ---------------------------------------------------------------- кошик
+# ---------------------------------------------------------------- порівняння
+Y = '<span class="ck y" title="Так">✓</span>'
+N = '<span class="ck n" title="Ні">—</span>'
+Q = '<span class="ck q">не вказано</span>'
+def T(x): return f'<span class="tplv">{x}</span>'
+CMP_ROWS = [
+    ("Послуги в полі", None),
+    ("Внесення ЗЗР", (Y, Y, Y)),
+    ("Десикація", (Y, Y, Y)),
+    ("Внесення трихограми", (Y, Y, Y)),
+    ("Добрива та мікродобрива", (Y, Y, Y)),
+    ("Диференційне внесення за картами-завданнями", (Y, Q, Q)),
+    ("Аналіз ґрунту", (N, N, Y)),
+    ("Розкидання бактороденциду", (N, Y, N)),
+    ("Обприскування садів", (N, Y, N)),
+    ("Техніка та навчання", None),
+    ("Продаж нових агродронів DJI Agras", (N, Y, Y)),
+    ("Вживані агродрони", (N, Y, N)),
+    ("Запчастини й аксесуари", (Y, Y, Y)),
+    ("Ремонт і обслуговування дронів", (Y, Y, Y)),
+    ("Школа пілотів", (N, "Так, 3 дні · 80 000 грн", "Так, курси «Інтенсив» і AGRODRONES Pro")),
+    ("Масштаб (за даними компаній)", None),
+    ("Оброблено", (T("___ га"), "600 000+ га", "285+ тис. га у 2021–2026")),
+    ("Досвід", (T("з ____ року"), "7 років", "засновник в агро з 2007 року")),
+    ("Продуктивність", (T("___ га/день"), "до 5 000 га/день", Q)),
+    ("Команда", (T("___ осіб"), Q, "50+ фахівців")),
+    ("Вартість", None),
+    ("Як дізнатися ціну", ("Калькулятор втрат + розрахунок менеджера", "Онлайн-калькулятор вартості", "Консультація")),
+]
+def cmp_table():
+    rows = []
+    for name, vals in CMP_ROWS:
+        if vals is None:
+            rows.append(f'<tr class="grp"><th colspan="4" scope="colgroup">{name}</th></tr>')
+        else:
+            rows.append(f'<tr><th scope="row">{name}</th>' + "".join(f'<td{" class=\"me\"" if i == 0 else ""}>{v}</td>' for i, v in enumerate(vals)) + '</tr>')
+    return "\n".join("          " + r for r in rows)
+
+PAGES["compare.html"] = (head("Spray Craft, Agroflot та Agronix: порівняння — Spray Craft",
+                              "Порівняння сервісів обробки полів агродронами: Spray Craft, Agroflot та Agronix — послуги, техніка, масштаб і ціни.")
+    + header("compare") + f"""
+
+<main>
+<section class="phero slim">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Навігація"><a href="index.html">Головна</a><span>/</span><span aria-current="page">Порівняння</span></nav>
+    <div class="sec-head" style="margin:0">
+      <div><span class="eyebrow">Чесне порівняння</span><h1 style="font-size:clamp(34px,5vw,64px);margin-top:16px">Spray Craft, Agroflot <em>та Agronix</em></h1></div>
+      <p>Великі гравці ринку продають дрони, навчають пілотів і обробляють сотні тисяч гектарів. Ми — польова бригада, яка зосереджена на якості обробки вашого поля. Ось як ми відрізняємося.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <div class="who">
+      <div class="who-card me rv"><span class="tag">Ми</span><h3>Spray Craft</h3><p>Обробка полів агродронами, сервіс дронів і магазин запчастин. Мобільна бригада з Чернігівщини.</p><ul class="ticks"><li>Диференційне внесення за картами</li><li>Власний ремонт дронів</li><li>Один контакт від заявки до звіту</li></ul></div>
+      <div class="who-card rv"><h3>Agroflot</h3><p>Продаж агродронів DJI Agras, нових і вживаних, запчастини, агропослуги, школа пілотів і власний стаціонарний сервіс.</p><a href="https://agroflot.com/" target="_blank" rel="noopener nofollow">agroflot.com ↗</a></div>
+      <div class="who-card rv"><h3>Agronix</h3><p>Продаж агродронів DJI Agras, агропослуги, аналіз ґрунту, сервіс і навчання пілотів.</p><a href="https://agronix.ua/" target="_blank" rel="noopener nofollow">agronix.ua ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">Порівняльна таблиця</span><h2>Послуги, техніка, масштаб</h2></div>
+      <p>Дані конкурентів — з їхніх офіційних сайтів станом на 7 грудня 2026 року. Позначка «не вказано» означає, що на сайті компанії цієї інформації немає.</p></div>
+    <div class="cmp-wrap rv">
+      <table class="cmp-big">
+        <thead><tr><th scope="col"><span class="sr">Критерій</span></th><th scope="col" class="me">Spray Craft</th><th scope="col">Agroflot</th><th scope="col">Agronix</th></tr></thead>
+        <tbody>
+{cmp_table()}
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-legend"><span class="ck y">✓</span> є &nbsp; <span class="ck n">—</span> немає &nbsp; <span class="tplv">___</span> заповніть своїми даними</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv"><div><span class="eyebrow">Коли обрати нас</span><h2>Чому господарства працюють зі Spray Craft</h2></div></div>
+    <div class="why">
+      <div class="why-i rv"><b>01</b><h3>Фокус на полі, а не на продажах</h3><p>Ми не продаємо дрони й не навчаємо пілотів. Уся команда працює на якість обробки вашого поля.</p></div>
+      <div class="why-i rv"><b>02</b><h3>Диференційне внесення</h3><p>Норма за картою-завданням: більше добрив там, де бракує, менше там, де все гаразд. Економія добрив 15–30% за сезон.</p></div>
+      <div class="why-i rv"><b>03</b><h3>Поруч з вашими полями</h3><p>Базуємося на Чернігівщині й виїжджаємо мобільною бригадою зі своєю технікою просто до вашого поля.</p></div>
+      <div class="why-i rv"><b>04</b><h3>Свій сервіс</h3><p>Ремонтуємо власні дрони самі, тож поломка в сезон не зриває ваші строки.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sources rv">
+      <h3>Джерела та застереження</h3>
+      <p>Дані про Agroflot — з <a href="https://agroflot.com/" target="_blank" rel="noopener nofollow">agroflot.com</a>, про Agronix — з <a href="https://agronix.ua/" target="_blank" rel="noopener nofollow">agronix.ua</a>, станом на 7 грудня 2026 року. Показники наведено так, як їх публікують самі компанії, без незалежної перевірки. Назви Agroflot, Agronix, DJI та Agras належать їхнім власникам. Якщо дані змінилися, напишіть нам — оновимо таблицю.</p>
+    </div>
+  </div>
+</section>
+
+""" + lead("Порівняйте на своєму полі", "Залиште телефон — порахуємо вартість обробки для вашої культури та площі, і ви зможете порівняти пропозиції.", "Порівняння", "Отримати розрахунок")
+    + "\n</main>\n\n" + footer() + tail())
+
+
 PAGES["cart.html"] = (head("Кошик — Spray Craft", "Оформлення замовлення в магазині Spray Craft.")
     + header("shop", "#foot") + '''
 
