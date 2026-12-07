@@ -40,7 +40,7 @@ def main():
         s = re.sub(r'(href|src)="(css|js|img)/', r'\1="../\2/', s)
         s = s.replace('class="lang-sw" href="en/', 'class="lang-sw" href="../').replace('lang="en" title="English">EN<', 'lang="uk" title="Українська">UA<')
         s = s.replace(">6–8 $<", ">$6–8<")
-        s = s.replace(f"<b>UA</b> · <a href="en/{page.name}">EN</a>', f'<a href="../{page.name}">UA</a> · <b>EN</b>')
+        s = s.replace(f'<b>UA</b> · <a href="en/{page.name}">EN</a>', f'<a href="../{page.name}">UA</a> · <b>EN</b>')
         (OUT / page.name).write_text(s, encoding="utf-8")
     print("en/: %d pages" % len(list(OUT.glob("*.html"))))
     for m in sorted(missing): print("NO TRANSLATION:", m)
