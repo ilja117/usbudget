@@ -1,0 +1,4 @@
+# Netlify публікує сайт Spray Craft із папки spray-craft/
+[build]
+  publish = "spray-craft"
+  command = ""
