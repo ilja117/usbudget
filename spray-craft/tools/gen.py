@@ -495,7 +495,7 @@ def main():
     s = p.read_text(encoding="utf-8")
     s = re.sub(r'(?s)<header class="top".*?</header>', lambda m: header(), s, count=1)
     s = re.sub(r'(?s)<section id="contacts">.*?</section>', lambda m: lead(), s, count=1)
-    s = re.sub(r'(?s)<footer>.*?</footer>\s*<div class="callbar">.*?</div>', lambda m: footer(), s, count=1)
+    s = re.sub(r'(?s)<footer[^>]*>.*?</footer>\s*<div class="callbar">.*?</div>', lambda m: footer(), s, count=1)
     p.write_text(s.replace("__PAGE__", "index.html"), encoding="utf-8")
     print("updated index.html")
 
