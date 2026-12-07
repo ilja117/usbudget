@@ -26,7 +26,7 @@ def head(title, desc):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" href="img/logo.png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@ def header(active="", contacts="#contacts"):
         f'      <a href="{h if h != "#contacts" else contacts}"{" aria-current=\"page\"" if k and k == active else ""}>{t}</a>' for h, t, k in NAV)
     return f'''<header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Spray Craft — на головну"><img src="img/logo.png" alt="Spray Craft" width="308" height="73"></a>
+    <a class="logo" href="index.html" aria-label="Spray Craft — на головну"><img src="img/logo.svg" alt="Spray Craft" width="160" height="38"></a>
     <nav class="nav" id="nav">
 {links}
     </nav>
@@ -85,9 +85,15 @@ def footer():
   <div class="wrap">
     <div class="foot">
       <div>
-        <img src="img/logo.png" alt="Spray Craft">
+        <img src="img/logo.svg" alt="Spray Craft">
         <p>Оптимізуйте господарство з нашими дронами: ефективне обприскування, точне розподілення засобів, інноваційні технології.</p>
-        <p style="margin-top:18px"><a href="https://t.me/spray_craft" target="_blank" rel="noopener">Telegram: @spray_craft</a></p>
+        <div class="socials">
+          <a href="https://t.me/spray_craft" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.3 18.3 19c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.2 13 1.6 11.6c-1-.3-1-1 .2-1.5l18-6.9c.8-.3 1.6.2 1.6 1.1z"/></svg></a>
+          <a href="#" aria-label="Instagram (додайте посилання)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="Facebook (додайте посилання)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v7h4v-7h3l.5-4H14V8.6c0-.4.2-.6.6-.6z"/></svg></a>
+          <a href="#" aria-label="YouTube (додайте посилання)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2c-.2-1.6-1-2.6-2.6-2.8C17.2 5.1 12 5.1 12 5.1s-5.2 0-7.4.3C3 5.6 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.6 2.6 2.8 2.2.3 7.4.3 7.4.3s5.2 0 7.4-.3c1.6-.2 2.4-1.2 2.6-2.8.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15V9l5.2 3z"/></svg></a>
+          <a href="#" aria-label="TikTok (додайте посилання)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3h-3.3v12.2a2.8 2.8 0 1 1-2-2.7V9.1a6.1 6.1 0 1 0 5.3 6V9a7.6 7.6 0 0 0 4.4 1.4V7.1a4.4 4.4 0 0 1-4.4-4.1z"/></svg></a>
+        </div>
       </div>
       <div>
         <h4>Послуги</h4>
@@ -419,6 +425,7 @@ PAGES["catalog.html"] = (head("Магазин — Spray Craft", "Магазин 
       <div class="chips-filter" id="filters" role="group" aria-label="Фільтр за моделлю"><button aria-pressed="true" data-f="">Усі</button></div>
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Пошук за назвою чи артикулом" aria-label="Пошук"></label>
     </div>
+    <div class="demo-note" id="demo-note" hidden><b>Тестова вітрина.</b> Товари й ціни нижче — шаблон для презентації. Справжні товари підтягнуться з бази, щойно вона буде доступна.</div>
     <div class="products" id="products" aria-live="polite">
       {''.join('<div class="pcard skel"><div class="pimg"></div><div class="pbody"><i></i><i></i><i></i></div></div>' for _ in range(8))}
     </div>
@@ -431,7 +438,7 @@ PAGES["catalog.html"] = (head("Магазин — Spray Craft", "Магазин 
 
 ''' + lead("Не знайшли потрібне?", "Залиште телефон — підберемо запчастину або комплектуючі під вашу модель дрона.", "Магазин", "Підібрати товар")
     + "\n</main>\n\n" + footer()
-    + tail('\n<script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>\n<script src="js/catalog.js"></script>'))
+    + tail('\n<script src="https://cdn.jsdelivr.net/npm/appwrite@17.0.0"></script>\n<script src="js/demo-products.js"></script>\n<script src="js/catalog.js"></script>'))
 
 # ---------------------------------------------------------------- кошик
 PAGES["cart.html"] = (head("Кошик — Spray Craft", "Оформлення замовлення в магазині Spray Craft.")

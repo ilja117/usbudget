@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="420 -10 432 136"><rect x="420" y="-10" width="432" height="136" rx="28" fill="#f5f3ea"/><g id="agras-t50" fill="#121212">
+  <!-- coaxial rotors: upper blades -->
+  <rect x="424" y="6" width="150" height="7" rx="3.5"/><rect x="698" y="6" width="150" height="7" rx="3.5"/>
+  <!-- lower blades -->
+  <rect x="430" y="50" width="138" height="6" rx="3"/><rect x="704" y="50" width="138" height="6" rx="3"/>
+  <!-- motors -->
+  <rect x="486" y="11" width="26" height="40" rx="7"/><rect x="760" y="11" width="26" height="40" rx="7"/>
+  <!-- centrifugal sprinklers -->
+  <path d="M490,57h18l-3,11h-12z"/><path d="M764,57h18l-3,11h-12z"/>
+  <!-- arms (carbon tubes) -->
+  <path d="M586,28 L510,22 L510,33 L586,42z"/><path d="M686,28 L762,22 L762,33 L686,42z"/>
+  <!-- GNSS antennas -->
+  <rect x="602" y="4" width="6" height="16" rx="3"/><rect x="664" y="4" width="6" height="16" rx="3"/>
+  <ellipse cx="605" cy="5" rx="9" ry="4"/><ellipse cx="667" cy="5" rx="9" ry="4"/>
+  <!-- fuselage cover -->
+  <path d="M578,34 Q578,16 596,16 H676 Q694,16 694,34 V48 H578z"/>
+  <!-- large spray tank -->
+  <path d="M582,46 H690 L680,88 Q678,96 668,96 H604 Q594,96 592,88z"/>
+  <!-- tank level window -->
+  <rect x="600" y="54" width="72" height="5" rx="2.5" fill="#8fc045"/>
+  <!-- front radar -->
+  <rect x="614" y="66" width="44" height="20" rx="5" fill="#fff"/>
+  <rect x="620" y="70" width="32" height="12" rx="3"/>
+  <!-- landing gear -->
+  <path d="M602,88 L570,112 L580,112 L612,90z"/><path d="M670,88 L702,112 L692,112 L660,90z"/>
+  <rect x="546" y="110" width="46" height="6" rx="3"/><rect x="680" y="110" width="46" height="6" rx="3"/>
+</g></svg>
